@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1120">
+<title>مدرّب الإنجليزي</title>
+<style>
+:root{
+  --bg:#0a1120; --bg2:#0e1830; --surface:#111d33; --surface2:#16243d;
+  --line:rgba(224,180,87,.16); --line2:rgba(255,255,255,.06);
+  --gold:#e6bd63; --gold2:#c99a3c; --cream:#f3ecdd; --text:#e8eef8;
+  --muted:#93a2bb; --good:#3ddc97; --bad:#ff6b6b; --warn:#ffb454;
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%, #14223d 0%, var(--bg) 55%) fixed, var(--bg);
+  color:var(--text); font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic','Droid Arabic Kufi',sans-serif;
+  font-size:16px; line-height:1.65; padding-bottom:96px; min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.en{direction:ltr;text-align:left;font-family:'Segoe UI',Roboto,Georgia,serif;unicode-bidi:isolate}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{
+  position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(10,17,32,.96),rgba(10,17,32,.82));
+  border-bottom:1px solid var(--line2);
+}
+.top-in{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{
+  width:44px;height:44px;border-radius:14px;flex:0 0 auto;
+  background:linear-gradient(150deg,#1b2b49,#0d1729);border:1px solid var(--line);
+  display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)
+}
+.logo svg{width:26px;height:26px}
+.brand h1{margin:0;font-size:18px;letter-spacing:.2px;color:var(--cream);font-weight:700}
+.brand p{margin:1px 0 0;font-size:11.5px;color:var(--muted)}
+.mode-pill{
+  margin-inline-start:auto;font-size:11px;padding:5px 10px;border-radius:999px;
+  border:1px solid var(--line);color:var(--gold);background:rgba(230,189,99,.07);white-space:nowrap
+}
+.mode-pill.off{color:var(--muted);border-color:var(--line2);background:rgba(255,255,255,.03)}
+main{padding-top:16px}
+.card{
+  background:linear-gradient(170deg,var(--surface),#0f1a2e);
+  border:1px solid var(--line2);border-radius:var(--radius);
+  padding:16px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.28)
+}
+.card h2{margin:0 0 4px;font-size:15.5px;color:var(--cream);font-weight:700;display:flex;align-items:center;gap:8px}
+.card h2 .ico{width:22px;height:22px;color:var(--gold)}
+.hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+textarea#inp{
+  width:100%;min-height:104px;resize:vertical;background:#0a1426;color:var(--text);
+  border:1px solid var(--line2);border-radius:16px;padding:14px;font-size:17px;
+  direction:ltr;text-align:left;font-family:'Segoe UI',Roboto,serif;line-height:1.6;outline:none
+}
+textarea#inp:focus{border-color:rgba(230,189,99,.55);box-shadow:0 0 0 3px rgba(230,189,99,.1)}
+textarea#inp::placeholder{color:#5c6c86}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{font-family:inherit;font-size:15px;cursor:pointer;border-radius:14px;border:1px solid transparent;transition:.15s transform,.15s background,.15s border-color;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:active{transform:scale(.98)}
+.btn{padding:13px 18px;font-weight:700}
+.btn-primary{background:linear-gradient(160deg,var(--gold),var(--gold2));color:#1a1305;flex:1 1 200px;box-shadow:0 8px 22px rgba(201,154,60,.22)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line2);color:var(--text);padding:13px 16px}
+.btn-ghost.gold{color:var(--gold);border-color:var(--line)}
+.btn-mic{background:rgba(45,212,191,.1);border-color:rgba(45,212,191,.35);color:#7ff0df;padding:13px 16px;font-weight:700}
+.btn-mic.rec{background:rgba(255,107,107,.14);border-color:rgba(255,107,107,.5);color:#ff9b9b}
+.btn-sm{padding:9px 12px;font-size:13px;border-radius:11px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:12px;padding:7px 11px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);background:rgba(255,255,255,.02);cursor:pointer}
+.chip:active{border-color:var(--gold);color:var(--gold)}
+.verdict{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700}
+.v-ok{color:var(--good)} .v-bad{color:var(--warn)}
+.say{
+  background:rgba(230,189,99,.07);border:1px solid var(--line);border-radius:16px;padding:14px;
+  margin-bottom:12px
+}
+.say .lead{font-size:12.5px;color:var(--gold);margin-bottom:6px;font-weight:700}
+.say .sentence{font-size:20px;line-height:1.65;color:#fff}
+.say .sentence .hl{color:var(--gold);border-bottom:2px solid rgba(230,189,99,.45)}
+.mk{display:flex;gap:10px;padding:11px 0;border-top:1px dashed var(--line2)}
+.mk:first-child{border-top:0}
+.mk .num{width:24px;height:24px;flex:0 0 auto;border-radius:8px;background:rgba(255,107,107,.14);color:#ff9b9b;font-size:12px;display:grid;place-items:center;font-weight:700}
+.mk .body{flex:1;min-width:0}
+.mk .pair{font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mk .wrong{color:#ff8f8f;text-decoration:line-through;text-decoration-color:rgba(255,143,143,.5)}
+.mk .arrow{color:var(--muted);font-size:12px}
+.mk .right{color:#7ff0c4;font-weight:700}
+.mk .why{font-size:12.5px;color:var(--muted);margin-top:3px}
+.repeat{margin-top:6px;border-top:1px solid var(--line2);padding-top:14px}
+.repeat .target{background:#0a1426;border:1px solid var(--line2);border-radius:14px;padding:12px;margin-bottom:10px}
+.repeat .target .lbl{font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.repeat .target .t{font-size:17px}
+.score-ring{display:flex;align-items:center;gap:14px;margin:10px 0}
+.ring{width:74px;height:74px;flex:0 0 auto;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:700;color:var(--cream)}
+.wdiff{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;justify-content:flex-start;margin-top:6px}
+.wdiff span{font-size:14px;padding:4px 8px;border-radius:8px;background:rgba(61,220,151,.12);color:#9bf0c9}
+.wdiff span.miss{background:rgba(255,107,107,.12);color:#ff9b9b;text-decoration:line-through}
+.heard{font-size:13px;color:var(--muted);margin-top:8px}
+.msg{font-size:13.5px;padding:10px 12px;border-radius:12px;margin-top:10px;display:none}
+.msg.show{display:block}
+.msg.err{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);color:#ffb3b3}
+.msg.info{background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.25);color:#9bf0e4}
+.msg.ok{background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.25);color:#a8f0cd}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--gold)}
+.stat span{font-size:11px;color:var(--muted)}
+.mist-item{border:1px solid var(--line2);border-radius:14px;padding:11px 12px;margin-bottom:9px;background:rgba(255,255,255,.02)}
+.mist-item .p{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.mist-item .t{font-size:14px}
+.mist-item .c{font-size:11px;color:var(--gold);background:rgba(230,189,99,.1);padding:2px 8px;border-radius:999px;flex:0 0 auto}
+.mist-item .m{font-size:12px;color:var(--muted);margin-top:4px}
+.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:18px 0}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--cream);margin-bottom:6px;font-weight:600}
+.field input[type=text],.field input[type=password],.field input[type=number],.field select{
+  width:100%;background:#0a1426;border:1px solid var(--line2);border-radius:12px;color:var(--text);
+  padding:11px 12px;font-size:14px;outline:none;font-family:inherit
+}
+.field input:focus{border-color:rgba(230,189,99,.5)}
+.field .sub{font-size:11.5px;color:var(--muted);margin-top:5px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line2);color:var(--muted);font-size:13.5px;font-weight:600}
+.seg button.on{background:rgba(230,189,99,.12);border-color:rgba(230,189,99,.5);color:var(--gold)}
+nav.bottom{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;
+  background:linear-gradient(180deg,rgba(10,17,32,.9),rgba(10,17,32,.99));
+  border-top:1px solid var(--line2);backdrop-filter:blur(16px);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom))
+}
+.nav-in{max-width:760px;margin:0 auto;display:flex;gap:6px}
+.nav-in button{flex:1;flex-direction:column;gap:3px;background:none;border:0;color:#6f7f99;font-size:11px;padding:7px 4px;border-radius:14px;font-weight:600}
+.nav-in button svg{width:22px;height:22px}
+.nav-in button.on{color:var(--gold);background:rgba(230,189,99,.08)}
+.screen{display:none}
+.screen.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(26,19,5,.35);border-top-color:#1a1305;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.foot{text-align:center;font-size:11px;color:#4e5d75;padding:6px 0 18px}
+
+.libbar{position:sticky;top:69px;z-index:20;background:rgba(10,17,32,.94);backdrop-filter:blur(10px);padding:8px 0 10px;margin-bottom:6px}
+.filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;font-size:12.5px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid var(--line2);color:var(--muted);font-weight:600}
+.filters button.on{background:rgba(230,189,99,.14);border-color:rgba(230,189,99,.5);color:var(--gold)}
+.lib-item{background:linear-gradient(170deg,var(--surface),#0f1a2e);border:1px solid var(--line2);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.lib-item .en-line{font-size:16.5px;color:#fff;line-height:1.55}
+.lib-item .ar-line{font-size:12.5px;color:var(--muted);margin-top:5px}
+.lib-item .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lib-item .lvl{font-size:10.5px;color:var(--gold);border:1px solid var(--line);padding:1px 7px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.teacher{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(150deg,#22355a,#101d33);border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto;font-size:18px}
+.bubble{background:rgba(230,189,99,.08);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--cream);flex:1}
+.bubble b{color:var(--gold)}
+.mini{font-size:11.5px;color:var(--muted)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#1b2b49;border:1px solid var(--line);color:var(--cream);font-size:13px;padding:10px 16px;border-radius:999px;z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1}
+.list-head{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.list-head .t{font-size:13px;color:var(--muted)}
+.ic{display:inline-flex;align-items:center;justify-content:center}
+.ic svg{width:17px;height:17px}
+.avatar .ic svg{width:20px;height:20px;stroke:#e6bd63}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#e6bd63" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z"/><path d="M6.5 10.6V15c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.4"/><path d="M21 9v5"/>
+    </svg>
+  </div>
+  <div class="brand"><h1>مدرّب الإنجليزي</h1><p>تصحيح · نطق · ترديد</p></div>
+  <div class="mode-pill" id="modePill">ذكي</div>
+</div></header>
+
+<main class="wrap">
+
+<section class="screen on" id="scr-fix">
+  <div class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16"/><path d="M14.5 4.5l5 5L9 20H4v-5L14.5 4.5Z"/></svg> اكتب أو قول جملتك</h2>
+    <p class="hint">اكتب جملة إنجليزي، أو دوس على الميكروفون وقولها. هصححها وأقولك «يا عبد الرحمن المفروض تقول كذا»، وأقراها لك ونردد ورا بعض.</p>
+    <textarea id="inp" placeholder="Type or say your English sentence..." spellcheck="false" autocapitalize="sentences"></textarea>
+    <div class="row">
+      <button class="btn btn-primary" id="btnFix">صحّح جملتي</button>
+      <button class="btn btn-mic" id="btnDictate">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        <span id="dictLabel">اتكلم</span>
+      </button>
+      <button class="btn btn-ghost btn-sm" id="btnClear">مسح</button>
+    </div>
+    <div class="chips" id="examples"></div>
+    <div class="msg" id="fixMsg"></div>
+  </div>
+  <div id="resultBox"></div>
+</section>
+
+<section class="screen" id="scr-lib">
+  <div class="libbar">
+    <div class="filters" id="libFilters"></div>
+  </div>
+  <div class="list-head"><span class="t" id="libCount"></span><button class="btn btn-ghost btn-sm" id="libShuffle">جملة عشوائية</button></div>
+  <div id="libList"></div>
+</section>
+
+<section class="screen" id="scr-mist">
+  <div class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 17.5A1.8 1.8 0 0 0 4 20.2h16a1.8 1.8 0 0 0 1.6-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/></svg> أخطائي المحفوظة</h2>
+    <p class="hint">كل غلطة بتتصحح بتتحفظ هنا، وأقدر أرجّعها لك تتمرن عليها تاني.</p>
+    <div class="stats" id="stats"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-ghost gold" id="btnPractice">راجع أخطائي</button>
+      <button class="btn btn-ghost btn-sm" id="btnClearMist">مسح السجل</button>
+    </div>
+  </div>
+  <div class="card" id="practiceCard" style="display:none">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3"/><path d="M12 18v3"/><circle cx="12" cy="12" r="4"/></svg> تمرين على غلطة قديمة</h2>
+    <p class="hint" id="pracPrompt"></p>
+    <div class="en" id="pracTarget" style="font-size:17px;color:#fff;background:#0a1426;border:1px solid var(--line2);border-radius:14px;padding:12px;margin-bottom:12px"></div>
+    <textarea id="pracInput" placeholder="اكتب الجملة الصح هنا..." spellcheck="false" style="min-height:80px"></textarea>
+    <div class="row">
+      <button class="btn btn-primary" id="btnPracCheck">اتأكد</button>
+      <button class="btn btn-ghost btn-sm" id="btnPracNext">غلطة تانية</button>
+    </div>
+    <div class="msg" id="pracMsg"></div>
+  </div>
+  <div id="mistList"></div>
+</section>
+
+<section class="screen" id="scr-set">
+  <div class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-2.9 1.2v.17a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 3.5 14a1.7 1.7 0 0 0-1.5-1H1.8a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 3.5 8a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8 3.5h.09A1.7 1.7 0 0 0 9.1 2V1.8a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 8v.09a1.7 1.7 0 0 0 1.6 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg> الإعدادات</h2>
+    <div class="field">
+      <label>وضع المحرك</label>
+      <div class="seg" id="modeSeg">
+        <button data-mode="offline">أوفلاين (بدون نت)</button>
+        <button data-mode="ai">ذكاء كامل (يحتاج نت)</button>
+      </div>
+      <div class="sub">الأوفلاين بيصحح الأخطاء الشائعة بسرعة من غير نت. الذكاء الكامل بيفهم أي جملة ويشرح بالعربي.</div>
+    </div>
+    <div class="field">
+      <label>اسمك في التصحيح</label>
+      <input type="text" id="setName" placeholder="عبد الرحمن">
+      <div class="sub">بيظهر في «يا ... المفروض تقول كذا».</div>
+    </div>
+    <div class="field">
+      <label>سرعة الصوت</label>
+      <select id="setRate">
+        <option value="0.6">بطيء جدًا</option>
+        <option value="0.75">بطيء</option>
+        <option value="0.9">عادي</option>
+        <option value="1">طبيعي</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>مفتاح الذكاء الكامل (OpenRouter)</label>
+      <input type="password" id="setKey" placeholder="sk-or-v1-...">
+      <div class="sub">محفوظ على جهازك بس. تقدر تغيّره بمفتاح تاني في أي وقت.</div>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost gold" id="btnTestAI">جرّب الاتصال بالذكاء</button>
+      <button class="btn btn-ghost btn-sm" id="btnSave">حفظ</button>
+    </div>
+    <div class="msg" id="setMsg"></div>
+  </div>
+  <div class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/></svg> الخصوصية</h2>
+    <p class="hint" style="margin:0">في وضع الأوفلاين كل حاجة على جهازك ومفيش أي نت. في وضع الذكاء الكامل الجملة اللي بتكتبها بتتبعت لمحرك الذكاء عشان يصححها، وأخطاءك وتقدمك بيتحفظوا على جهازك بس.</p>
+  </div>
+  <div class="foot">مدرّب الإنجليزي · نسخة 1.0</div>
+</section>
+
+</main>
+
+<nav class="bottom"><div class="nav-in">
+  <button class="on" data-scr="fix">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16"/><path d="M14.5 4.5l5 5L9 20H4v-5L14.5 4.5Z"/></svg>
+    تصحيح
+  </button>
+  <button data-scr="lib">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5V5.5A2 2 0 0 1 6 3.5h13v17H6a2 2 0 0 1-2-2Z"/><path d="M8 7h7"/><path d="M8 11h7"/></svg>
+    مكتبة الجمل
+  </button>
+  <button data-scr="mist">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+    أخطائي
+  </button>
+  <button data-scr="set">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+    إعدادات
+  </button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script src="library.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'englishCoach.v2';
+  var DEFAULT_KEY = '';
+
+  var state = { settings: { mode: 'ai', name: 'عبد الرحمن', rate: 0.8, key: DEFAULT_KEY }, mistakes: [], stats: { sessions: 0, perfect: 0, repeats: 0, best: 0, scoreSum: 0, scoreN: 0 }, progress: {} };
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          state.settings = Object.assign(state.settings, o.settings || {});
+          state.mistakes = Array.isArray(o.mistakes) ? o.mistakes : [];
+          state.stats = Object.assign(state.stats, o.stats || {});
+          state.progress = o.progress || {};
+        }
+      }
+    } catch (e) {}
+    if (!state.settings.key) state.settings.key = DEFAULT_KEY;
+  }
+  function saveState() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function clean(t) {
+    return String(t || '').replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim();
+  }
+  function normWords(t) {
+    return clean(String(t || '').toLowerCase())
+      .replace(/[\u2019']/g, "'")
+      .replace(/[^a-z0-9' ]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim().split(' ').filter(Boolean);
+  }
+  function capFirst(t) {
+    var s = clean(t);
+    if (!s) return s;
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function ensurePeriod(t) {
+    var s = clean(t);
+    if (!s) return s;
+    if (/[.!?]$/.test(s)) return s;
+    return s + '.';
+  }
+
+  var TYPOS = [
+    ['alot', 'a lot', 'alot بتتكتب a lot (كلمتين)'],
+    ['becouse', 'because', 'الكتابة الصح because'],
+    ['becuase', 'because', 'الكتابة الصح because'],
+    ['recieve', 'receive', 'قاعدة i قبل e إلا بعد c: receive'],
+    ['definately', 'definitely', 'الكتابة الصح definitely'],
+    ['tommorow', 'tomorrow', 'الكتابة الصح tomorrow'],
+    ['tomorow', 'tomorrow', 'الكتابة الصح tomorrow'],
+    ['wich', 'which', 'الكتابة الصح which'],
+    ['thier', 'their', 'الكتابة الصح their'],
+    ['beleive', 'believe', 'الكتابة الصح believe'],
+    ['seperate', 'separate', 'الكتابة الصح separate'],
+    ['occured', 'occurred', 'الكتابة الصح occurred'],
+    ['untill', 'until', 'الكتابة الصح until (لام واحدة)'],
+    ['goverment', 'government', 'الكتابة الصح government'],
+    ['enviroment', 'environment', 'الكتابة الصح environment'],
+    ['writting', 'writing', 'الكتابة الصح writing'],
+    ['begining', 'beginning', 'الكتابة الصح beginning'],
+    ['sucess', 'success', 'الكتابة الصح success'],
+    ['freind', 'friend', 'الكتابة الصح friend'],
+    ['grammer', 'grammar', 'الكتابة الصح grammar'],
+    ['peaple', 'people', 'الكتابة الصح people'],
+    ['wanna', 'want to', 'في الكتابة الرسمية اكتب want to'],
+    ['gonna', 'going to', 'في الكتابة الرسمية اكتب going to']
+  ];
+  var APOS = [
+    ['dont', "don't", 'المضارع المنفي: don\'t'],
+    ['doesnt', "doesn't", 'مع he/she/it: doesn\'t'],
+    ['didnt', "didn't", 'الماضي المنفي: didn\'t'],
+    ['cant', "can't", 'الكتابة الصح can\'t'],
+    ['wont', "won't", 'الكتابة الصح won\'t'],
+    ['isnt', "isn't", 'الكتابة الصح isn\'t'],
+    ['arent', "aren't", 'الكتابة الصح aren\'t'],
+    ['wasnt', "wasn't", 'الكتابة الصح wasn\'t'],
+    ['werent', "weren't", 'الكتابة الصح weren\'t'],
+    ['havent', "haven't", 'الكتابة الصح haven\'t'],
+    ['hasnt', "hasn't", 'الكتابة الصح hasn\'t'],
+    ['im', "I'm", 'الكتابة الصح I\'m'],
+    ['ive', "I've", 'الكتابة الصح I\'ve'],
+    ['lets', "let's", 'الكتابة الصح let\'s'],
+    ['thats', "that's", 'الكتابة الصح that\'s'],
+    ['whats', "what's", 'الكتابة الصح what\'s'],
+    ['theyre', "they're", 'الكتابة الصح they\'re'],
+    ['youre', "you're", 'الكتابة الصح you\'re'],
+    ['hes', "he's", 'الكتابة الصح he\'s'],
+    ['shes', "she's", 'الكتابة الصح she\'s']
+  ];
+  var IRREG = { went: 'go', saw: 'see', ate: 'eat', had: 'have', made: 'make', took: 'take', came: 'come', got: 'get', said: 'say', knew: 'know', gave: 'give', told: 'tell', found: 'find', thought: 'think', bought: 'buy', brought: 'bring', left: 'leave', met: 'meet', ran: 'run', wrote: 'write', spoke: 'speak', drank: 'drink', slept: 'sleep', began: 'begin', felt: 'feel', kept: 'keep', paid: 'pay', sent: 'send', spent: 'spend', taught: 'teach', understood: 'understand', wore: 'wear', won: 'win' };
+
+  var RULES = [];
+  function rule(p, r, why) { RULES.push({ p: p, r: r, why: why }); }
+
+  TYPOS.forEach(function (t) { rule(new RegExp('\\b' + t[0] + '\\b', 'gi'), t[1], t[2]); });
+  APOS.forEach(function (t) { rule(new RegExp('\\b' + t[0] + '\\b', 'gi'), t[1], t[2]); });
+
+  rule(/\bi\b/g, 'I', 'الضمير I بيتكتب دايمًا capital');
+  rule(/\benglish\b/g, 'English', 'أسماء اللغات بتتكتب capital');
+  rule(/\barabic\b/g, 'Arabic', 'أسماء اللغات بتتكتب capital');
+  rule(/\b(egypt|cairo|alexandria)\b/gi, function (m) { return m.charAt(0).toUpperCase() + m.slice(1).toLowerCase(); }, 'أسماء البلاد والمدن بتتكتب capital');
+  rule(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi, function (m) { return m.charAt(0).toUpperCase() + m.slice(1).toLowerCase(); }, 'أيام الأسبوع بتتكتب capital');
+
+  rule(/\b(I|we|they|you) is\b/gi, '$1 are', 'مع I/we/they/you بنستخدم are');
+  rule(/\b(he|she|it) are\b/gi, '$1 is', 'مع he/she/it بنستخدم is');
+  rule(/\b(I|we|they|you) was\b/gi, '$1 were', 'مع I/we/they/you بنستخدم were');
+  rule(/\b(I am agree|I'm agree)\b/gi, 'I agree', 'agree فعل، فمش بنقول I am agree');
+  rule(/\b(he|she|it) don't\b/gi, "$1 doesn't", 'مع he/she/it بنستخدم doesn\'t');
+  rule(/\b(I|we|they|you) doesn't\b/gi, "$1 don't", 'مع I/we/they/you بنستخدم don\'t');
+  rule(/\b(I|we|they|you) has\b/gi, '$1 have', 'مع I/we/they/you بنستخدم have');
+  rule(/\b(he|she|it) have\b/gi, '$1 has', 'مع he/she/it بنستخدم has');
+  rule(/\b(he|she|it) (go|like|want|need|work|live|play|study|watch|do|say|eat|come|make|take|read|speak|help|look|feel)\b/gi,
+    function (m, s, v) {
+      var es = /(watch|do|go)$/.test(v);
+      var y2i = /study$/.test(v);
+      var out = y2i ? v.slice(0, -1) + 'ies' : (es ? v + 'es' : v + 's');
+      return s + ' ' + out;
+    }, 'مع he/she/it بنزود s على الفعل في المضارع البسيط');
+  rule(/\bdidn't (\w+)\b/gi, function (m, v) {
+    var base = IRREG[v.toLowerCase()] || (/ed$/.test(v.toLowerCase()) ? v.slice(0, -2) : null);
+    return base ? "didn't " + base : m;
+  }, 'بعد didn\'t الفعل يرجع للمصدر (go مش went)');
+  rule(/\b(have|has|had) went\b/gi, function (m, h) { return h + ' gone'; }, 'التصريف الثالث لـ go هو gone');
+  rule(/\b(I|you|we|they) have (\d+) years old\b/gi, function (m, s, n) { return s + ' am ' + n + ' years old'; }, 'العمر بنقوله بـ am/is/are مش have');
+  rule(/\b(he|she) have (\d+) years old\b/gi, function (m, s, n) { return s + ' is ' + n + ' years old'; }, 'العمر بنقوله بـ is مش have');
+  rule(/\bmore (better|worse|bigger|easier|faster|cheaper)\b/gi, '$1', 'الصفة already في comparative، فمش محتاجة more');
+  rule(/\bmost (best|worst)\b/gi, function (m, w) { return 'the ' + w; }, 'best/worst superlative خلاص، مش محتاجين most');
+  rule(/\b(I am|I'm) boring\b/gi, "I'm bored", 'bored = زهقان، boring = ممل (اللي بيملّ)');
+  rule(/\bdiscuss about\b/gi, 'discuss', 'discuss مش بياخد about');
+  rule(/\bexplain me\b/gi, 'explain to me', 'explain بياخد to قبل الشخص');
+  rule(/\bdepends? of\b/gi, function (m) { return m.replace(/of/i, 'on'); }, 'depend بياخد on');
+  rule(/\bmarried with\b/gi, 'married to', 'married to مش with');
+  rule(/\binformations\b/gi, 'information', 'information كلمة غير معدودة، مفيش جمع بـs');
+  rule(/\badvices\b/gi, 'advice', 'advice غير معدودة، مفيش advices');
+  rule(/\bpeoples\b/gi, 'people', 'people جمع already');
+  rule(/\bequipments\b/gi, 'equipment', 'equipment غير معدودة');
+  rule(/\bfurnitures\b/gi, 'furniture', 'furniture غير معدودة');
+  rule(/\bchildrens\b/gi, 'children', 'children جمع already');
+  rule(/\bhomeworks\b/gi, 'homework', 'homework غير معدودة');
+  rule(/\bmoneys\b/gi, 'money', 'money غير معدودة');
+  rule(/\bhow much (\w+s)\b/gi, function (m, w) { return 'how many ' + w; }, 'الأسماء المعدودة بنسأل عنها بـ how many');
+  rule(/\bhow many (money|water|time|information|advice|homework|bread)\b/gi, function (m, w) { return 'how much ' + w; }, 'الأسماء غير المعدودة بنسأل عنها بـ how much');
+  rule(/\bsince (\d+) years\b/gi, 'for $1 years', 'for + مدة، since + نقطة زمن');
+  rule(/\bfor (\d{4})\b/g, 'since $1', 'since + سنة محددة، for + مدة');
+  rule(/\bon the morning\b/gi, 'in the morning', 'in the morning مش on');
+  rule(/\bin the night\b/gi, 'at night', 'at night مش in the night');
+  rule(/\bin night\b/gi, 'at night', 'at night');
+  rule(/\bin the same time\b/gi, 'at the same time', 'at the same time');
+  rule(/\bresponsible of\b/gi, 'responsible for', 'responsible for');
+  rule(/\binterested about\b/gi, 'interested in', 'interested in');
+  rule(/\bgood in\b/gi, 'good at', 'good at + مهارة');
+  rule(/\bafraid from\b/gi, 'afraid of', 'afraid of');
+  rule(/\bdifferent than\b/gi, 'different from', 'different from');
+  rule(/\blook forward to (\w+)\b/gi, function (m, v) {
+    if (/ing$/.test(v)) return m;
+    return 'look forward to ' + (/e$/.test(v) ? v.slice(0, -1) : v) + 'ing';
+  }, 'look forward to + فعل + ing');
+  rule(/\bwant that (I|you|he|she|we|they)\b/gi, 'want $1 to', 'want someone to do something');
+  rule(/\bcan (goes|plays|sings|speaks|works|makes|does|has)\b/gi, function (m, v) {
+    var base = { goes: 'go', plays: 'play', sings: 'sing', speaks: 'speak', works: 'work', makes: 'make', does: 'do', has: 'have' };
+    return 'can ' + (base[v.toLowerCase()] || v);
+  }, 'بعد can الفعل مصدر من غير s');
+  rule(/\b(I am|I'm) go\b/gi, "I'm going", 'مع am بنستخدم الفعل + ing');
+  rule(/\b(I am|I'm) (come|eat|work|study|play|read|write)\b/gi, function (m, s, v) {
+    return "I'm " + (/e$/.test(v) ? v.slice(0, -1) : v) + 'ing';
+  }, 'المضارع المستمر: am + فعل + ing');
+  rule(/\bvery much (good|nice|beautiful|happy|tired)\b/gi, 'very $1', 'بنقول very good مش very much good');
+  rule(/\beveryday\b/gi, 'every day', 'every day (كل يوم) كلمتين، everyday معناها «يومي»');
+  rule(/\bI am here since\b/gi, 'I have been here since', 'since بياخد present perfect: have been');
+  rule(/\bI am living here since\b/gi, 'I have been living here since', 'since بياخد present perfect: have been living');
+  rule(/\bthe reason because\b/gi, 'the reason why', 'the reason why مش because');
+
+
+  var TIME_PAST = /\b(yesterday|last night|last week|last month|last year|last sunday|last monday|two days ago|three days ago|\d+ (days?|weeks?|months?|years?) ago|in \d{4})\b/i;
+  var PAST_MAP = { go: 'went', eat: 'ate', see: 'saw', come: 'came', take: 'took', make: 'made', buy: 'bought', do: 'did', have: 'had', say: 'said', get: 'got', give: 'gave', know: 'knew', think: 'thought', speak: 'spoke', write: 'wrote', drink: 'drank', run: 'ran', meet: 'met', find: 'found', tell: 'told', sleep: 'slept', watch: 'watched', play: 'played', work: 'worked', study: 'studied', like: 'liked', want: 'wanted', need: 'needed', live: 'lived', call: 'called', talk: 'talked', look: 'looked', help: 'helped', finish: 'finished', arrive: 'arrived', visit: 'visited', travel: 'travelled', stay: 'stayed', start: 'started', cook: 'cooked', clean: 'cleaned', open: 'opened', close: 'closed', ask: 'asked', answer: 'answered', learn: 'learned', send: 'sent', pay: 'paid', spend: 'spent', leave: 'left', bring: 'brought', feel: 'felt', keep: 'kept', lose: 'lost', win: 'won', teach: 'taught', understand: 'understood' };
+  var NO_PAST_BEFORE = /\b(to|will|would|can|could|may|might|should|must|did|didn't|do|don't|does|doesn't|am|is|are|was|were|been|being)\s+$/i;
+  function pastFix(s) {
+    if (!TIME_PAST.test(s)) return { s: s, found: [] };
+    var found = [];
+    var out = s.replace(/([A-Za-z']+)/g, function (w, _w, off, str) {
+      var low = w.toLowerCase();
+      if (!PAST_MAP[low]) return w;
+      var before = str.slice(Math.max(0, off - 14), off);
+      if (NO_PAST_BEFORE.test(before)) return w;
+      var past = PAST_MAP[low];
+      if (w.charAt(0) === w.charAt(0).toUpperCase()) past = past.charAt(0).toUpperCase() + past.slice(1);
+      found.push({ wrong: w, right: past, why: 'الكلام عن الماضي (زي yesterday) بياخد الفعل في التصريف الثاني' });
+      return past;
+    });
+    return { s: out, found: found };
+  }
+
+  function offlineCorrect(input) {
+    var out = clean(input);
+    var found = [];
+    if (!out) return { corrected: '', mistakes: found, changed: false };
+    var pf = pastFix(out);
+    if (pf.found.length) { out = pf.s; found = found.concat(pf.found); }
+    for (var i = 0; i < RULES.length; i++) {
+      var ru = RULES[i];
+      var m = out.match(ru.p);
+      if (!m) continue;
+      var before = out;
+      var replaced = out.replace(ru.p, ru.r);
+      if (replaced === before) continue;
+      var right = m[0].replace(ru.p, ru.r);
+      if (right !== m[0] && ru.why) found.push({ wrong: m[0], right: right, why: ru.why });
+      out = replaced;
+    }
+    out = ensurePeriod(capFirst(out));
+    return { corrected: out, mistakes: found, changed: found.length > 0 };
+  }
+
+  function lcsMarks(target, heard) {
+    var t = normWords(target), h = normWords(heard);
+    var n = t.length, m = h.length;
+    var dp = [];
+    for (var i = 0; i <= n; i++) { var row = []; for (var k = 0; k <= m; k++) row.push(0); dp.push(row); }
+    for (i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i][j] = (t[i] === h[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    var marks = [], a = 0, b = 0, hit = 0;
+    while (a < n && b < m) {
+      if (t[a] === h[b]) { marks.push({ w: t[a], ok: true }); hit++; a++; b++; }
+      else if (dp[a + 1][b] >= dp[a][b + 1]) { marks.push({ w: t[a], ok: false }); a++; }
+      else { b++; }
+    }
+    while (a < n) { marks.push({ w: t[a], ok: false }); a++; }
+    var score = n ? Math.round((hit / n) * 100) : 0;
+    return { score: score, marks: marks, heard: h.join(' ') };
+  }
+
+  window.CORE = {
+    state: state, loadState: loadState, saveState: saveState,
+    clean: clean, normWords: normWords, capFirst: capFirst,
+    offlineCorrect: offlineCorrect, lcsMarks: lcsMarks, DEFAULT_KEY: DEFAULT_KEY
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var C = window.CORE, S = C.state;
+  var AUDIO_BASE = (window.AUDIO_BASE_OVERRIDE != null ? window.AUDIO_BASE_OVERRIDE : '');
+  var HAVE = {};
+  var LIB = (window.LIBRARY && window.LIBRARY.items) || [];
+  var CATS = (window.LIBRARY && window.LIBRARY.cats) || {};
+  var MODELS = ['google/gemma-4-31b-it:free', 'nvidia/nemotron-3.5-lightning:free', 'meta/muse-ember-1.1:free'];
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var ICONS = {
+    speak: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>',
+    repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>',
+    slow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z"/><path d="M6.5 10.6V15c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.4"/></svg>'
+  };
+  function ico(n) { return '<span class="ic">' + ICONS[n] + '</span>'; }
+  var toastT;
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 2200); }
+  function showMsg(sel, text, kind) { var el = $(sel); if (!el) return; el.className = 'msg show ' + (kind || 'info'); el.innerHTML = text; }
+  function hideMsg(sel) { var el = $(sel); if (el) el.className = 'msg'; }
+
+  /* ================= audio ================= */
+  var currentAudio = null;
+  function stopAudio() { if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
+  function pickVoice() {
+    if (!window.speechSynthesis) return null;
+    var vs = speechSynthesis.getVoices() || [];
+    var pref = ['Google US English', 'Samantha', 'Microsoft Aria', 'Microsoft Guy', 'Daniel', 'Alex'];
+    for (var i = 0; i < pref.length; i++) { for (var j = 0; j < vs.length; j++) { if (vs[j].name.indexOf(pref[i]) === 0 || vs[j].name === pref[i]) return vs[j]; } }
+    for (var k = 0; k < vs.length; k++) { if (/^en(-|_)/i.test(vs[k].lang)) return vs[k]; }
+    return null;
+  }
+  function deviceSpeak(text, rate, done) {
+    if (!window.speechSynthesis) { done && done(false); return; }
+    try { speechSynthesis.cancel(); } catch (e) {}
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = rate || 0.95; u.pitch = 1;
+    var v = pickVoice(); if (v) u.voice = v;
+    u.onend = function () { done && done(true); };
+    u.onerror = function () { done && done(false); };
+    speechSynthesis.speak(u);
+  }
+  function say(item, rate, done) {
+    stopAudio();
+    var r = rate || Number(S.settings.rate) || 0.9;
+    var pack = item && item.id ? PACKS[catOf(item.id)] : null;
+    var uri = pack ? pack[item.id] : null;
+    if (uri) {
+      var a = new Audio(uri);
+      a.playbackRate = Math.max(0.6, Math.min(1.4, r));
+      currentAudio = a;
+      a.onended = function () { done && done(true, true); };
+      a.onerror = function () { deviceSpeak(item.text || item.en, r, done); };
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { deviceSpeak(item.text || item.en, r, done); });
+      return;
+    }
+    deviceSpeak((item && (item.text || item.en)) || '', r, done);
+  }
+  var PACKS = {}; var packLoading = {}; var MANIFEST = null;
+  var GROUPS = { g: 'a', d: 'a', m: 'a', r: 'b', w: 'b', t: 'b', i: 'c', a: 'c' };
+  function catOf(id) { return String(id || '').split('-')[0]; }
+  function groupOf(cat) { return GROUPS[cat] || 'a'; }
+  function absorb() {
+    window.PACKS = window.PACKS || {};
+    ['g', 'd', 'm', 'r', 'w', 't', 'i', 'a'].forEach(function (c) {
+      if (window.PACKS[c]) { PACKS[c] = window.PACKS[c]; Object.keys(PACKS[c]).forEach(function (id) { HAVE[id] = 1; }); }
+    });
+  }
+  function loadScript(url) {
+    return new Promise(function (res) {
+      var sc = document.createElement('script');
+      sc.src = url;
+      sc.onload = function () { res(true); };
+      sc.onerror = function () { res(false); };
+      document.head.appendChild(sc);
+    });
+  }
+  function loadManifest() {
+    if (MANIFEST) return Promise.resolve(MANIFEST);
+    if (window.PACKMAN) { MANIFEST = window.PACKMAN; return Promise.resolve(MANIFEST); }
+    return loadScript(AUDIO_BASE + 'packman.js').then(function () {
+      MANIFEST = window.PACKMAN || {};
+      return MANIFEST;
+    });
+  }
+  function ensurePack(cat) {
+    var g = groupOf(cat);
+    if (PACKS[cat]) return Promise.resolve(PACKS[cat]);
+    if (window.AUDIO_INLINE) { absorb(); return Promise.resolve(PACKS[cat] || {}); }
+    if (packLoading[g]) return packLoading[g].then(function () { return PACKS[cat] || {}; });
+    packLoading[g] = loadManifest().then(function (m) {
+      var list = (m && m[g]) || [];
+      var i = 0;
+      function next() {
+        if (i >= list.length) { absorb(); return PACKS[cat] || {}; }
+        var f = list[i++];
+        return loadScript(AUDIO_BASE + f).then(next);
+      }
+      return next();
+    });
+    return packLoading[g];
+  }
+
+  /* ================= AI ================= */
+  var SYS = 'أنت «مدرّب الإنجليزي»: مدرّس إنجليزي مصري جهبذ، دمه خفيف ومحترم، بيكلم طالب اسمه {NAME} بالعامية المصرية. وظيفتك: تصحح جملة الطالب الإنجليزي، وتشرح الغلط ببساطة بالعربي، وتشجعه. ردّك لازم يكون JSON فقط من غير أي كلام قبله أو بعده بالشكل ده بالظبط: {"corrected":"الجملة الصح بالإنجليزي","correct":true أو false,"mistakes":[{"wrong":"الكلمة أو التعبير الغلط","right":"الصح","why":"سبب الغلط بالعربي في سطر واحد"}],"tip":"نصيحة قصيرة بالعربي عن النطق أو القاعدة","teacher":"جملة قصيرة بالعامية المصرية فيها تشجيع وهزار خفيف محترم، تبدأ بـ يا {NAME}"}. لو الجملة صح من غير غلط، mistakes تبقى [] وcorrect تبقى true. متغيرش معنى الجملة، وصحّح الأخطاء الحقيقية بس.';
+  function parseJSON(txt) {
+    var s = String(txt || '').trim().replace(/^```(json)?/i, '').replace(/```$/, '').trim();
+    var a = s.indexOf('{'), b = s.lastIndexOf('}');
+    if (a >= 0 && b > a) s = s.slice(a, b + 1);
+    try { return JSON.parse(s); } catch (e) { return null; }
+  }
+  function aiCorrect(text) {
+    var key = (S.settings.key || '').trim();
+    if (!key) return Promise.reject(new Error('nokey'));
+    var body = {
+      model: MODELS[0],
+      temperature: 0.3,
+      max_tokens: 700,
+      messages: [
+        { role: 'system', content: SYS.replace(/\{NAME\}/g, S.settings.name || 'عبد الرحمن') },
+        { role: 'user', content: 'الجملة: ' + text }
+      ]
+    };
+    var i = 0;
+    function attempt() {
+      if (i >= MODELS.length) return Promise.reject(new Error('allmodels'));
+      body.model = MODELS[i++];
+      var ctl = new AbortController();
+      var timer = setTimeout(function () { ctl.abort(); }, 30000);
+      return fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST', signal: ctl.signal,
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key, 'X-Title': 'English Coach' },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        clearTimeout(timer);
+        if (!r.ok) return r.text().then(function (t) { throw new Error('http' + r.status + ' ' + t.slice(0, 120)); });
+        return r.json();
+      }).then(function (j) {
+        var content = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+        var out = parseJSON(content);
+        if (!out || !out.corrected) throw new Error('badjson');
+        return out;
+      }).catch(function (e) { return attempt(); });
+    }
+    return attempt();
+  }
+
+  /* ================= state helpers ================= */
+  function rememberMistake(entry) {
+    var list = S.mistakes;
+    for (var i = 0; i < list.length; i++) {
+      if (C.clean(list[i].en).toLowerCase() === C.clean(entry.en).toLowerCase()) {
+        list[i].count = (list[i].count || 1) + 1;
+        list[i].ts = entry.ts;
+        list[i].corrected = entry.corrected;
+        list[i].mistakes = entry.mistakes;
+        C.saveState(); return;
+      }
+    }
+    list.unshift(entry);
+    if (list.length > 300) list.length = 300;
+    C.saveState();
+  }
+  function bumpStats(perfect) {
+    S.stats.sessions = (S.stats.sessions || 0) + 1;
+    if (perfect) S.stats.perfect = (S.stats.perfect || 0) + 1;
+    C.saveState();
+  }
+
+  /* ================= fix flow ================= */
+  var last = null;
+  function teacherLine(kind) {
+    var lines = {
+      perfect: ['كده تمام يا {N}! الجملة سليمة زي كتاب Oxford. 👏', 'يا {N} إنت بتحسّن بسرعة… أنا فخور بيك والله.', 'الجملة صح، متكسرش الدنيا كده تاني! 😄'],
+      fixed: ['غلطة صغيرة يا {N}، ولا يهمك — الغلط بيتصلح بالتمرين مش بالزعل.', 'قربت جدًا يا {N}… شوف الفرق تحت وقولي رأيك.', 'إحنا لسه في أول الطريق يا {N}، والباقي هييجي بالتكرار.'],
+      offline: ['دي مراجعة سريعة من غير نت يا {N}. لو عايز تحليل أعمق، شغّل وضع الذكاء الكامل.', 'خلّينا نمسك الأساسيات الأول يا {N}: الغلطات الشائعة دي أهم حاجة.']
+    };
+    var arr = lines[kind] || lines.fixed;
+    var t = arr[Math.floor(Math.random() * arr.length)];
+    return t.replace(/\{N\}/g, S.settings.name || 'عبد الرحمن');
+  }
+  function renderResult(res, original) {
+    var box = $('#resultBox');
+    var isPerfect = !res.mistakes.length;
+    var html = '';
+    html += '<div class="card">';
+    html += '<div class="teacher"><div class="avatar">' + ico('cap') + '</div><div class="bubble">' + esc(res.teacher || teacherLine(isPerfect ? 'perfect' : (res.source === 'offline' ? 'offline' : 'fixed'))) + '</div></div>';
+    html += '<div class="verdict ' + (isPerfect ? 'v-ok' : 'v-bad') + '">' + (isPerfect ? '✅ الجملة سليمة' : '✏️ فيها ' + res.mistakes.length + ' غلطة') + '</div>';
+    html += '<div class="say"><div class="lead">يا ' + esc(S.settings.name || 'عبد الرحمن') + '، المفروض تقول كذا:</div><div class="sentence en" id="correctedLine">' + esc(res.corrected) + '</div></div>';
+    if (res.mistakes.length) {
+      html += '<div style="margin:4px 0 12px">';
+      res.mistakes.forEach(function (m, i) {
+        html += '<div class="mk"><div class="num">' + (i + 1) + '</div><div class="body">' +
+          '<div class="pair en"><span class="wrong">' + esc(m.wrong) + '</span><span class="arrow">⟶</span><span class="right">' + esc(m.right) + '</span></div>' +
+          '<div class="why">' + esc(m.why || '') + '</div></div></div>';
+      });
+      html += '</div>';
+    }
+    if (res.tip) html += '<div class="hint" style="color:#cfe3ff">💡 ' + esc(res.tip) + '</div>';
+    html += '<div class="row">' +
+      '<button class="btn btn-ghost gold" id="btnPlay">' + ico('speak') + ' اسمعني</button>' +
+      '<button class="btn btn-ghost btn-sm" id="btnPlaySlow">' + ico('slow') + ' بالراحة</button>' +
+      '<button class="btn btn-mic" id="btnRepeat">' + ico('mic') + ' ردد ورايا</button>' +
+      '</div>';
+    html += '<div id="repeatArea"></div>';
+    html += '</div>';
+    box.innerHTML = html;
+    last = { id: res.id || null, text: res.corrected, original: original };
+    $('#btnPlay').onclick = function () { say({ id: last.id, text: last.text }, 0.95); };
+    $('#btnPlaySlow').onclick = function () { say({ id: last.id, text: last.text }, 0.7); };
+    $('#btnRepeat').onclick = startRepeat;
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function startRepeat() {
+    var area = $('#repeatArea');
+    if (!area || !last) return;
+    area.innerHTML = '<div class="repeat">' +
+      '<div class="target"><div class="lbl">اسمعني الأول، وبعدين قولها ورايا:</div><div class="t en">' + esc(last.text) + '</div></div>' +
+      '<div class="row"><button class="btn btn-ghost gold btn-sm" id="rPlay">' + ico('speak') + ' اسمع تاني</button>' +
+      '<button class="btn btn-mic" id="rMic">' + ico('mic') + ' دوري أنا</button></div>' +
+      '<div id="rOut"></div></div>';
+    $('#rPlay').onclick = function () { say({ id: last.id, text: last.text }, 0.8); };
+    $('#rMic').onclick = function () { recordRepeat(); };
+    say({ id: last.id, text: last.text }, 0.85);
+  }
+  function recordRepeat() {
+    var out = $('#rOut');
+    var btn = $('#rMic');
+    if (btn) { btn.classList.add('rec'); btn.innerHTML = ico('mic') + ' سامعك… اتكلم'; }
+    out.innerHTML = '<div class="hint">قول الجملة بصوت واضح…</div>';
+    listenOnce(function (text, err) {
+      if (btn) { btn.classList.remove('rec'); btn.innerHTML = ico('mic') + ' دوري أنا'; }
+      if (err || !text) {
+        out.innerHTML = '<div class="msg show err">' + (err === 'nosupport' ? 'الميكروفون مش مدعوم في المتصفح ده. افتح الموقع على Chrome، أو اكتب الجملة بدل ما تقولها.' : err === 'denied' ? 'لازم تسمح للموقع بالميكروفون عشان أسمعك.' : 'مسمعتش حاجة واضحة. جرب تاني وأنا مركز معاك.') + '</div>';
+        return;
+      }
+      var r = C.lcsMarks(last.text, text);
+      var ring = '<div class="score-ring"><div class="ring"><svg width="74" height="74"><circle cx="37" cy="37" r="31" stroke="rgba(255,255,255,.08)" stroke-width="7" fill="none"/><circle cx="37" cy="37" r="31" stroke="' + (r.score >= 80 ? '#3ddc97' : r.score >= 50 ? '#ffb454' : '#ff6b6b') + '" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="' + (2 * Math.PI * 31).toFixed(0) + '" stroke-dashoffset="' + (2 * Math.PI * 31 * (1 - r.score / 100)).toFixed(0) + '"/></svg><div class="val">' + r.score + '%</div></div><div><div style="font-weight:700;color:var(--cream)">' + (r.score >= 90 ? 'نطقك ممتاز 👏' : r.score >= 70 ? 'قريب جدًا!' : r.score >= 40 ? 'كمّل، إنت في الطريق' : 'معلش، جرب تاني بالراحة') + '</div><div class="mini">' + (r.score >= 90 ? 'زي الأجانب بالظبط.' : 'الكلمات اللي تحت بالبني هي اللي محتاجة تركيز.') + '</div></div></div>';
+      var words = r.marks.map(function (m) { return '<span class="' + (m.ok ? '' : 'miss') + '">' + esc(m.w) + '</span>'; }).join('');
+      out.innerHTML = '<div class="repeat" style="border-top:0;padding-top:0">' + ring +
+        '<div class="wdiff">' + words + '</div>' +
+        '<div class="heard">سمعتك بتقول: <span class="en">' + esc(text) + '</span></div>' +
+        '<div class="row"><button class="btn btn-ghost gold btn-sm" id="rAgain">' + ico('repeat') + ' جرب تاني</button><button class="btn btn-ghost btn-sm" id="rPlay2">' + ico('speak') + ' اسمعني تاني</button></div></div>';
+      $('#rAgain').onclick = recordRepeat;
+      $('#rPlay2').onclick = function () { say({ id: last.id, text: last.text }, 0.7); };
+      S.stats.repeats = (S.stats.repeats || 0) + 1;
+      S.stats.scoreSum = (S.stats.scoreSum || 0) + r.score; S.stats.scoreN = (S.stats.scoreN || 0) + 1;
+      if (r.score > (S.stats.best || 0)) S.stats.best = r.score;
+      if (last.id) { S.progress[last.id] = Math.max(S.progress[last.id] || 0, r.score); }
+      C.saveState();
+    });
+  }
+
+  /* ================= listening ================= */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recActive = null;
+  function listenOnce(cb) {
+    if (!SR) { cb(null, 'nosupport'); return; }
+    try {
+      if (recActive) { recActive.abort(); recActive = null; }
+      var r = new SR();
+      recActive = r;
+      r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 1; r.continuous = false;
+      var done = false;
+      r.onresult = function (ev) { done = true; var t = ev.results[0][0].transcript; recActive = null; cb(t); };
+      r.onerror = function (ev) { done = true; recActive = null; cb(null, ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'denied' : 'other'); };
+      r.onend = function () { if (!done) { recActive = null; cb(null, 'other'); } };
+      r.start();
+    } catch (e) { cb(null, 'other'); }
+  }
+
+  function doFix() {
+    var raw = $('#inp').value.trim();
+    hideMsg('#fixMsg');
+    if (!raw) { showMsg('#fixMsg', 'اكتب جملة الأول يا بطل، وأنا هصلحها لك. 😄', 'err'); return; }
+    var btn = $('#btnFix');
+    var useAI = S.settings.mode === 'ai' && (S.settings.key || '').trim();
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span> بصحح…';
+    function done(res) {
+      btn.disabled = false; btn.innerHTML = 'صحّح جملتي';
+      res.id = res.id || null;
+      renderResult(res, raw);
+      bumpStats(!res.mistakes.length);
+      rememberMistake({ en: raw, corrected: res.corrected, mistakes: res.mistakes, ts: Date.now(), source: res.source });
+    }
+    function fallback(err) {
+      var off = C.offlineCorrect(raw);
+      var res = { corrected: off.corrected, mistakes: off.mistakes, source: 'offline', tip: '' };
+      if (useAI) {
+        var why = err && err.message ? err.message : '';
+        var nice = /nokey/.test(why) ? 'مفيش مفتاح' : /401|403/.test(why) ? 'المفتاح مش مقبول' : /allmodels|badjson/.test(why) ? 'المحرك مش متاح دلوقتي' : /429/.test(why) ? 'الطلبات كتير دلوقتي' : 'النت مش ساعدني';
+        res.teacher = 'الذكاء الكامل مش راضي يرد دلوقتي (' + nice + ')، فصححت لك الأخطاء الشائعة من غير نت. جرّب تاني بعد شوية.';
+      }
+      done(res);
+    }
+    if (useAI) {
+      aiCorrect(raw).then(function (o) {
+        done({ corrected: C.clean(o.corrected), mistakes: Array.isArray(o.mistakes) ? o.mistakes.filter(function (m) { return m && m.wrong; }) : [], teacher: o.teacher, tip: o.tip, source: 'ai' });
+      }).catch(fallback);
+    } else {
+      setTimeout(function () { fallback(null); }, 250);
+    }
+  }
+
+  window.UI = {
+    $: $, $$: $$, esc: esc, toast: toast, say: say, loadManifest: loadManifest, HAVE: HAVE,
+    ico: ico, ensurePack: ensurePack, doFix: doFix, listenOnce: listenOnce, renderResult: renderResult, rememberMistake: rememberMistake,
+    LIB: LIB, CATS: CATS, AUDIO_BASE: AUDIO_BASE, stopAudio: stopAudio
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var C = window.CORE, S = C.state, U = window.UI;
+  var $ = U.$, $$ = U.$$, esc = U.esc, toast = U.toast, say = U.say;
+
+  /* ================= navigation ================= */
+  function go(scr) {
+    U.stopAudio();
+    $$('.screen').forEach(function (s) { s.classList.toggle('on', s.id === 'scr-' + scr); });
+    $$('.nav-in button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-scr') === scr); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (scr === 'mist') renderMistakes();
+    if (scr === 'lib') renderLib(true);
+    if (scr === 'set') fillSettings();
+  }
+  $$('.nav-in button').forEach(function (b) { b.onclick = function () { go(b.getAttribute('data-scr')); }; });
+
+  /* ================= library ================= */
+  var libFilter = { cat: 'all', lvl: 'all', shown: 30 };
+  function catLabel(k) { return U.CATS[k] || k; }
+  function buildFilters() {
+    var cats = Object.keys(U.CATS);
+    var html = '<button data-cat="all" class="on">كل الجمل</button>';
+    cats.forEach(function (c) {
+      var n = U.LIB.filter(function (x) { return x.cat === c; }).length;
+      html += '<button data-cat="' + c + '">' + esc(catLabel(c)) + ' <span style="opacity:.6">' + n + '</span></button>';
+    });
+    var levels = ['all', 'A1', 'A2', 'B1', 'B2', 'C1'];
+    levels.forEach(function (l) {
+      html += '<button data-lvl="' + l + '"' + (l === 'all' ? ' class="on" style="border-color:rgba(230,189,99,.35)"' : '') + '>' + (l === 'all' ? 'كل المستويات' : l) + '</button>';
+    });
+    $('#libFilters').innerHTML = html;
+    $$('#libFilters button').forEach(function (b) {
+      b.onclick = function () {
+        if (b.hasAttribute('data-cat')) { libFilter.cat = b.getAttribute('data-cat'); $$('#libFilters button[data-cat]').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); }
+        if (b.hasAttribute('data-lvl')) { libFilter.lvl = b.getAttribute('data-lvl'); $$('#libFilters button[data-lvl]').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); }
+        libFilter.shown = 30; renderLib(true);
+      };
+    });
+  }
+  function filtered() {
+    return U.LIB.filter(function (s) {
+      if (libFilter.cat !== 'all' && s.cat !== libFilter.cat) return false;
+      if (libFilter.lvl !== 'all' && s.lvl !== libFilter.lvl) return false;
+      return true;
+    });
+  }
+  function renderLib(reset) {
+    var list = filtered();
+    var catsToLoad = {}; list.slice(0, libFilter.shown).forEach(function (x) { catsToLoad[x.cat] = 1; });
+    Object.keys(catsToLoad).forEach(function (c) { U.ensurePack(c); });
+    if (reset) window.scrollTo({ top: 0 });
+    var slice = list.slice(0, libFilter.shown);
+    $('#libCount').textContent = list.length + ' جملة' + (list.length > slice.length ? ' — ظاهر ' + slice.length : '');
+    var html = slice.map(function (s) {
+      var best = S.progress[s.id];
+      return '<div class="lib-item" data-id="' + s.id + '">' +
+        '<div class="en-line en">' + esc(s.en) + '<span class="lvl">' + s.lvl + '</span></div>' +
+        '<div class="ar-line">' + esc(s.ar) + (best ? ' · أفضل نطق: ' + best + '%' : '') + '</div>' +
+        '<div class="acts">' +
+        '<button class="btn btn-ghost gold btn-sm" data-act="play" data-id="' + s.id + '">' + U.ico('speak') + ' اسمع</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="slow" data-id="' + s.id + '">' + U.ico('slow') + ' بالراحة</button>' +
+        '<button class="btn btn-mic btn-sm" data-act="rep" data-id="' + s.id + '">' + U.ico('mic') + ' ردد ورايا</button>' +
+        '</div><div data-out="' + s.id + '"></div></div>';
+    }).join('');
+    if (list.length > slice.length) html += '<div class="row"><button class="btn btn-ghost" id="libMore" style="flex:1">اعرض ' + Math.min(30, list.length - slice.length) + ' جملة كمان</button></div>';
+    $('#libList').innerHTML = html || '<div class="empty">مفيش جمل في القسم ده.</div>';
+    var more = $('#libMore'); if (more) more.onclick = function () { libFilter.shown += 30; renderLib(false); };
+    $$('#libList button[data-act]').forEach(function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute('data-id');
+        var item = U.LIB.filter(function (x) { return x.id === id; })[0];
+        if (!item) return;
+        var act = b.getAttribute('data-act');
+        if (act === 'play') say({ id: item.id, text: item.en }, 0.95);
+        else if (act === 'slow') say({ id: item.id, text: item.en }, 0.7);
+        else if (act === 'rep') libRepeat(item);
+      };
+    });
+  }
+  function libRepeat(item) {
+    var out = $('[data-out="' + item.id + '"]');
+    if (!out) return;
+    out.innerHTML = '<div class="repeat" style="margin-top:10px">' +
+      '<div class="hint" style="margin:0 0 8px">اسمعني الأول… وبعدين دوس 🎤 وقولها ورايا.</div>' +
+      '<div class="row"><button class="btn btn-ghost gold btn-sm" data-r="play">' + U.ico('speak') + ' اسمع تاني</button>' +
+      '<button class="btn btn-mic btn-sm" data-r="mic">' + U.ico('mic') + ' دوري أنا</button></div><div data-r="res"></div></div>';
+    out.querySelector('[data-r="play"]').onclick = function () { say({ id: item.id, text: item.en }, 0.8); };
+    out.querySelector('[data-r="mic"]').onclick = function () {
+      var btn = out.querySelector('[data-r="mic"]');
+      btn.classList.add('rec'); btn.innerHTML = U.ico('mic') + ' سامعك…';
+      U.listenOnce(function (text, err) {
+        btn.classList.remove('rec'); btn.innerHTML = U.ico('mic') + ' دوري أنا';
+        var res = out.querySelector('[data-r="res"]');
+        if (err || !text) { res.innerHTML = '<div class="msg show err">' + (err === 'nosupport' ? 'الميكروفون مش مدعوم في المتصفح ده — افتح الموقع على Chrome.' : err === 'denied' ? 'اسمح للموقع بالميكروفون عشان أسمعك.' : 'مسمعتش بوضوح، جرب تاني.') + '</div>'; return; }
+        var r = C.lcsMarks(item.en, text);
+        var words = r.marks.map(function (m) { return '<span class="' + (m.ok ? '' : 'miss') + '">' + esc(m.w) + '</span>'; }).join('');
+        res.innerHTML = '<div class="score-ring"><div class="ring"><svg width="74" height="74"><circle cx="37" cy="37" r="31" stroke="rgba(255,255,255,.08)" stroke-width="7" fill="none"/><circle cx="37" cy="37" r="31" stroke="' + (r.score >= 80 ? '#3ddc97' : r.score >= 50 ? '#ffb454' : '#ff6b6b') + '" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="' + (2 * Math.PI * 31).toFixed(0) + '" stroke-dashoffset="' + (2 * Math.PI * 31 * (1 - r.score / 100)).toFixed(0) + '"/></svg><div class="val">' + r.score + '%</div></div><div class="mini">' + (r.score >= 90 ? 'نطقك ممتاز 👏' : r.score >= 70 ? 'قريب جدًا!' : 'الكلمات البنية محتاجة تركيز.') + '</div></div>' +
+          '<div class="wdiff">' + words + '</div><div class="heard">سمعتك: <span class="en">' + esc(text) + '</span></div>';
+        S.stats.repeats = (S.stats.repeats || 0) + 1;
+        S.stats.scoreSum = (S.stats.scoreSum || 0) + r.score; S.stats.scoreN = (S.stats.scoreN || 0) + 1;
+        if (r.score > (S.stats.best || 0)) S.stats.best = r.score;
+        S.progress[item.id] = Math.max(S.progress[item.id] || 0, r.score);
+        C.saveState();
+      });
+    };
+    say({ id: item.id, text: item.en }, 0.85);
+  }
+
+
+  $('#libShuffle').onclick = function () {
+    if (!U.LIB.length) return;
+    var s = U.LIB[Math.floor(Math.random() * U.LIB.length)];
+    libFilter.cat = s.cat; libFilter.lvl = 'all'; libFilter.shown = 200;
+    $$('#libFilters button[data-cat]').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-cat') === s.cat); });
+    $$('#libFilters button[data-lvl]').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-lvl') === 'all'); });
+    renderLib(false);
+    var el = document.querySelector('.lib-item[data-id="' + s.id + '"]');
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); libRepeat(s); }
+  };
+
+  /* ================= mistakes ================= */
+  function renderMistakes() {
+    var m = S.mistakes || [];
+    var avg = S.stats.scoreN ? Math.round(S.stats.scoreSum / S.stats.scoreN) : 0;
+    $('#stats').innerHTML =
+      '<div class="stat"><b>' + m.length + '</b><span>جملة اتصلحت</span></div>' +
+      '<div class="stat"><b>' + (S.stats.repeats || 0) + '</b><span>مرة ترديد</span></div>' +
+      '<div class="stat"><b>' + (S.stats.best || 0) + '%</b><span>أفضل نطق</span></div>';
+    if (!m.length) { $('#mistList').innerHTML = '<div class="card"><div class="empty">لسه مفيش أخطاء محفوظة. صحّح أول جملة وأنا هحفظ غلطاتك هنا. 😉</div></div>'; return; }
+    $('#mistList').innerHTML = '<div class="card"><h2>آخر الأخطاء</h2>' + m.slice(0, 40).map(function (x, i) {
+      var first = (x.mistakes && x.mistakes[0]) || null;
+      return '<div class="mist-item"><div class="p"><div class="t en">' + esc(x.en) + '</div><div class="c">' + (x.count || 1) + '×</div></div>' +
+        '<div class="m en">✔ ' + esc(x.corrected) + '</div>' +
+        (first ? '<div class="m">' + esc(first.wrong) + ' ⟶ ' + esc(first.right) + '</div>' : '') +
+        '</div>';
+    }).join('') + '</div>';
+  }
+  var pracItem = null;
+  function pickPractice() {
+    var m = (S.mistakes || []).filter(function (x) { return x.corrected && C.clean(x.en).toLowerCase() !== C.clean(x.corrected).toLowerCase(); });
+    if (!m.length) { $('#practiceCard').style.display = 'none'; toast('مفيش أخطاء كفاية للتمرين لحد دلوقتي'); return; }
+    pracItem = m[Math.floor(Math.random() * m.length)];
+    $('#practiceCard').style.display = 'block';
+    $('#pracPrompt').textContent = 'دي جملة كتبتها قبل كده وفيها غلط. اكتبها صح:';
+    $('#pracTarget').textContent = pracItem.en;
+    $('#pracInput').value = '';
+    $('#pracMsg').className = 'msg';
+    $('#practiceCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function checkPractice() {
+    if (!pracItem) return;
+    var got = C.clean($('#pracInput').value);
+    if (!got) { $('#pracMsg').className = 'msg show err'; $('#pracMsg').textContent = 'اكتب الجملة الصح الأول.'; return; }
+    var want = C.clean(pracItem.corrected);
+    if (C.normWords(got).join(' ') === C.normWords(want).join(' ')) {
+      $('#pracMsg').className = 'msg show ok';
+      $('#pracMsg').innerHTML = 'تمام يا وحش! 👏 الجملة صح: <span class="en">' + esc(want) + '</span>';
+      say({ text: want }, 0.9);
+    } else {
+      var r = C.lcsMarks(want, got);
+      $('#pracMsg').className = 'msg show err';
+      $('#pracMsg').innerHTML = 'لسه فيه فرق بسيط. الصح: <span class="en">' + esc(want) + '</span><br><span class="mini">' + r.score + '% من الكلمات مظبوطة</span>';
+    }
+  }
+
+  /* ================= settings ================= */
+  function fillSettings() {
+    $('#setName').value = S.settings.name || '';
+    $('#setRate').value = String(S.settings.rate || 0.8);
+    $('#setKey').value = S.settings.key || '';
+    $$('#modeSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === (S.settings.mode || 'ai')); });
+    $('#modePill').textContent = (S.settings.mode === 'ai' && (S.settings.key || '').trim()) ? 'ذكي' : 'أوفلاين';
+    $('#modePill').classList.toggle('off', !(S.settings.mode === 'ai' && (S.settings.key || '').trim()));
+  }
+  $$('#modeSeg button').forEach(function (b) {
+    b.onclick = function () { S.settings.mode = b.getAttribute('data-mode'); C.saveState(); fillSettings(); toast(S.settings.mode === 'ai' ? 'وضع الذكاء الكامل شغال' : 'وضع الأوفلاين شغال'); };
+  });
+  $('#btnSave').onclick = function () {
+    S.settings.name = $('#setName').value.trim() || 'عبد الرحمن';
+    S.settings.rate = Number($('#setRate').value) || 0.8;
+    S.settings.key = $('#setKey').value.trim() || C.DEFAULT_KEY;
+    C.saveState(); fillSettings();
+    U.$('#setMsg').className = 'msg show ok'; U.$('#setMsg').textContent = 'اتحفظ. 👌';
+  };
+  $('#btnTestAI').onclick = function () {
+    var k = ($('#setKey').value || '').trim();
+    if (!k) { U.$('#setMsg').className = 'msg show err'; U.$('#setMsg').textContent = 'محتاج مفتاح OpenRouter الأول.'; return; }
+    S.settings.key = k; C.saveState();
+    U.$('#setMsg').className = 'msg show info'; U.$('#setMsg').textContent = 'بجرّب الاتصال…';
+    fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + k },
+      body: JSON.stringify({ model: 'google/gemma-4-31b-it:free', max_tokens: 20, messages: [{ role: 'user', content: 'Say OK' }] })
+    }).then(function (r) { return r.text().then(function (t) { return { ok: r.ok, status: r.status, t: t }; }); }).then(function (res) {
+      var el = U.$('#setMsg');
+      if (res.ok) { el.className = 'msg show ok'; el.textContent = 'الاتصال شغال ✅ الذكاء الكامل جاهز.'; }
+      else { el.className = 'msg show err'; el.textContent = 'الاتصال رفض (كود ' + res.status + '): ' + res.t.slice(0, 120); }
+    }).catch(function () { var el = U.$('#setMsg'); el.className = 'msg show err'; el.textContent = 'مش قادر أوصل للنت. جرب تاني.'; });
+  };
+  $('#btnClearMist').onclick = function () {
+    if (!confirm('متأكد إنك عايز تمسح كل سجل الأخطاء؟')) return;
+    S.mistakes = []; S.stats = { sessions: 0, perfect: 0, repeats: 0, best: 0, scoreSum: 0, scoreN: 0 }; C.saveState(); renderMistakes(); toast('السجل اتمسح');
+  };
+  $('#btnPractice').onclick = pickPractice;
+  $('#btnPracNext').onclick = pickPractice;
+  $('#btnPracCheck').onclick = checkPractice;
+
+  /* ================= fix screen wiring ================= */
+  $('#btnFix').onclick = U.doFix;
+  $('#btnClear').onclick = function () { $('#inp').value = ''; $('#resultBox').innerHTML = ''; U.$('#fixMsg').className = 'msg'; };
+  $('#btnDictate').onclick = function () {
+    var b = $('#btnDictate');
+    b.classList.add('rec'); $('#dictLabel').textContent = 'سامعك…';
+    U.listenOnce(function (text, err) {
+      b.classList.remove('rec'); $('#dictLabel').textContent = 'اتكلم';
+      if (err || !text) {
+        var m = err === 'nosupport' ? 'الميكروفون مش مدعوم في المتصفح ده. افتح الموقع على Chrome، أو اكتب الجملة.' : err === 'denied' ? 'اسمح للموقع بالميكروفون من إعدادات المتصفح عشان أقدر أسمعك.' : 'مسمعتش بوضوح. جرب تاني.';
+        U.$('#fixMsg').className = 'msg show err'; U.$('#fixMsg').textContent = m; return;
+      }
+      $('#inp').value = text;
+      U.doFix();
+    });
+  };
+  $('#inp').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) U.doFix(); });
+  var EXAMPLES = ['I have 20 years old', 'He don\'t like coffee', 'I am go to school now', 'She have a car'];
+  $('#examples').innerHTML = EXAMPLES.map(function (x) { return '<button class="chip en" data-ex="' + esc(x) + '">' + esc(x) + '</button>'; }).join('');
+  U.$$('#examples .chip').forEach(function (c) { c.onclick = function () { $('#inp').value = c.getAttribute('data-ex'); U.doFix(); }; });
+
+  /* ================= boot ================= */
+  C.loadState();
+  fillSettings();
+  buildFilters();
+  renderMistakes();
+
+  if (window.speechSynthesis) { try { speechSynthesis.onvoiceschanged = function () {}; } catch (e) {} }
+})();
+
+</script>
+</body>
+</html>
